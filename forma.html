@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formas</title>
+</head>
+
+<body>
+    <h1>Formas un ievadlauku piemērs</h1>
+
+    <form>
+        <div>1.skaitlis <input type="number" id="sk1"></div>
+        <div>2.skaitlis <input type="number" id="sk2"></div>
+
+        <br>
+
+        <button type="button" onclick="reiz()">Reizināt</button>
+        <button type="button" onclick="plus()">Saskaitīt</button>
+        <button type="button" onclick="minus()">Atņemt</button>
+        <button type="button" onclick="dalit()">Dalīt</button>
+        <button type="reset">Reset</button>
+
+        <hr>
+
+        <div>Rezultāts: <span id="rez">0</span></div>
+    </form>
+
+<script>
+function dabut(){
+    let a = Number(document.getElementById("sk1").value);
+    let b = Number(document.getElementById("sk2").value);
+    return [a,b];
+}
+
+function reiz(){
+    let [a,b]=dabut();
+    document.getElementById("rez").innerText = a*b;
+}
+
+function plus(){
+    let [a,b]=dabut();
+    document.getElementById("rez").innerText = a+b;
+}
+
+function minus(){
+    let [a,b]=dabut();
+    document.getElementById("rez").innerText = a-b;
+}
+
+function dalit(){
+    let [a,b]=dabut();
+    if(b==0){
+        document.getElementById("rez").innerText="Nevar dalīt ar 0";
+    } else {
+        document.getElementById("rez").innerText = a/b;
+    }
+}
+</script>
+
+</body>
+</html>

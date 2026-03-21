@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+
+<body>
+
+<script>
+function maksa(){
+    let dz = document.getElementsByTagName('input');
+    let sum = 0;
+
+    for(let i = 0; i < dz.length-1; i++) {
+        if(dz[i].checked) sum += Number(dz[i].value);
+    }
+
+    document.getElementById("maksa").innerHTML = "Jāmaksā " + sum.toFixed(2) + " €";
+}
+</script>
+
+<p id="maksa"></p>
+
+<form>
+<input type="checkbox" value="3.60"> kafija<br>
+<input type="checkbox" value="2.50"> sula<br>
+<input type="checkbox" value="3.20"> kakao<br>
+<input type="checkbox" value="2.90"> cola<br><br>
+
+<input type="button" value="jāmaksā" onclick="maksa()">
+</form>
+
+</body>
+</html>
